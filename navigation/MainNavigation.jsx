@@ -26,6 +26,7 @@ const MainNavigation = () => {
       <Stack.Screen name={Routes.DonationDetails} component={DonationDetails} />
     </Stack.Navigator>
   );
+  
 };
 
 export default MainNavigation;

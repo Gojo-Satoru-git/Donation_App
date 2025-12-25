@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   SafeAreaView,
@@ -20,8 +20,23 @@ import SingleDonation from '../../components/SingleDonation/SingleDonation';
 const Home = () => {
   const categories = useSelector(state => state.category.categories) || [];
   const activeTab = useSelector(state => state.category.activeTab);
-  const SDonations = useSelector(state => state.SingleDonation.SingleDonations);
+  const SDonations =
+    useSelector(state => state.SingleDonation.SingleDonations) || [];
   const dispatch = useDispatch();
+  const [categoryPage, setCategoryPage] = useState(1);
+  const [categoryList, setCategoryList] = useState([]);
+  const [isFetching, setIsFetching] = useState(false);
+  const categoryPageSize = 4;
+
+  useEffect(() => {
+    setCategoryList(pagination(categories, 1, categoryPageSize));
+    setCategoryPage(1);
+  }, [categories]);
+  const pagination = (items = [], pageNumber, pageSize) => {
+    const startIndex = (pageNumber - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    return startIndex < items.length ? items.slice(startIndex, endIndex) : [];
+  };
 
   return (
     <SafeAreaView style={Globalstyles.NavigationContainerTheme}>
@@ -47,7 +62,20 @@ const Home = () => {
         </View>
         <Title title="Select Category" header={'2'}></Title>
         <FlatList
-          data={categories}
+          onEndReachedThreshold={0.5}
+          onEndReached={() => {
+            console.log(categoryList.length);
+            if (isFetching) return;
+            const nextPage = categoryPage + 1;
+            const newData = pagination(categories, nextPage, categoryPageSize);
+            if (newData.length > 0) {
+              setIsFetching(true);
+              setCategoryList(prevState => [...prevState, ...newData]);
+              setCategoryPage(nextPage);
+              setIsFetching(false);
+            }
+          }}
+          data={categoryList}
           keyExtractor={item => item.id.toString()}
           horizontal
           showsHorizontalScrollIndicator={false}
