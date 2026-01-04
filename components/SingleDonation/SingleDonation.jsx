@@ -26,7 +26,7 @@ const SingleDonation = ({ uri, badgeTitle, title, amount, textContent }) => {
       <Image source={{ uri }} style={styles.CardImage} />
       <Title title={title} header={'3'} />
       <Title
-        title={`$ ${amount.toFixed(2)}`}
+        title={`$ ${amount}`}
         header={'3'}
         color={colors.Button}
       />

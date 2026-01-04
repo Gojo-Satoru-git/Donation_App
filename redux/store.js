@@ -5,7 +5,7 @@ import { persistReducer, persistStore } from 'redux-persist';
 import profileReducer from './reducers/profile';
 import { logger } from 'redux-logger';
 import categoryReducer from './reducers/category';
-import SingleDonationReducer from '../redux/reducers/SingleDonation';
+import Donations from './reducers/SingleDonation';
 const configuration = {
   key: 'root',
   storage: asyncStorage,
@@ -16,7 +16,7 @@ const rootReducer = combineReducers({
   user: userReducer,
   profile: profileReducer,
   category: categoryReducer,
-  SingleDonation: SingleDonationReducer,
+  donations:Donations
 });
 const persistedReducer = persistReducer(configuration, rootReducer);
 const store = configureStore({
@@ -28,3 +28,4 @@ const store = configureStore({
 
 export default store;
 export const persistor = persistStore(store);
+//persistor.purge();

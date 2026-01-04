@@ -20,18 +20,30 @@ import SingleDonation from '../../components/SingleDonation/SingleDonation';
 const Home = () => {
   const categories = useSelector(state => state.category.categories) || [];
   const activeTab = useSelector(state => state.category.activeTab);
-  const SDonations =
-    useSelector(state => state.SingleDonation.SingleDonations) || [];
+  const donations = useSelector(state => state.donations);
   const dispatch = useDispatch();
   const [categoryPage, setCategoryPage] = useState(1);
   const [categoryList, setCategoryList] = useState([]);
   const [isFetching, setIsFetching] = useState(false);
+  const [donationItems, setDonationItems] = useState([]);
   const categoryPageSize = 4;
+  //console.log(donations);
+  console.log(donationItems);
+  useEffect(() => {
+    console.log('run this function');
+    const items = donations.items;
+    const filteredItems = items.filter(e =>
+      e.categoryIds.includes(activeTab.id),
+    );
+    setDonationItems(filteredItems);
+    //console.log(filteredItems);
+  }, [activeTab]);
 
   useEffect(() => {
     setCategoryList(pagination(categories, 1, categoryPageSize));
     setCategoryPage(1);
   }, [categories]);
+
   const pagination = (items = [], pageNumber, pageSize) => {
     const startIndex = (pageNumber - 1) * pageSize;
     const endIndex = startIndex + pageSize;
@@ -85,34 +97,36 @@ const Home = () => {
               <Tab
                 Name={cat.category}
                 isInactive={activeTab.id !== cat.id}
-                onPress={() => dispatch(setActiveTab(cat))}
+                onPress={() => {
+                  dispatch(setActiveTab(cat));
+                }}
               />
             </View>
           )}
         />
-        <View
-          style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            marginTop: verticalScaling(20),
-          }}
-        >
-          {SDonations.map(SD => (
-            <View
-              key={SD.id}
-              style={{ width: '48%', marginBottom: verticalScaling(16) }}
-            >
+        {donationItems.length > 0 && (
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              marginTop: verticalScaling(20),
+            }}
+          >
+            {donationItems.map(e => (
               <SingleDonation
-                uri={SD.uri}
-                title={SD.title}
-                badgeTitle={SD.badgeTitle}
-                amount={SD.amount}
-                textContent={SD.textContent}
-              />
-            </View>
-          ))}
-        </View>
+                key={e.donationItemId}
+                title={e.name}
+                uri={e.image}
+                amount={e.price}
+                badgeTitle={
+                  categories.filter(val => val.id === activeTab.id)[0]
+                    .category
+                }
+              ></SingleDonation>
+            ))}
+          </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
