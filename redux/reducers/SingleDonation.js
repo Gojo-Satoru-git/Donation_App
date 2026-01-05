@@ -1,9 +1,7 @@
-import { createSlice } from "@reduxjs/toolkit";
-
-
+import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  items:[
+  items: [
     {
       name: 'Solar-powered lantern',
       description:
@@ -205,20 +203,24 @@ const initialState = {
       price: '13.83',
     },
   ],
-  selectedDonationId:null,
-}
+  selectedDonationId: null,
+  selectedDonationInformation: {},
+};
 
 const Donations = createSlice({
-  name:"donations",
-  initialState:initialState,
-  reducers:{
-    resetDonations:() => {
+  name: 'donations',
+  initialState: initialState,
+  reducers: {
+    resetDonations: () => {
       return initialState;
     },
-    updateSelectedDonationId:(state,action)=>{
+    updateSelectedDonationId: (state, action) => {
       state.selectedDonationId = action.payload;
+      state.selectedDonationInformation = state.items.find(
+        item => item.donationItemId == action.payload,
+      );
     },
-  }
+  },
 });
-export const {resetDonations,updateSelectedDonationId} = Donations.actions;
+export const { resetDonations, updateSelectedDonationId } = Donations.actions;
 export default Donations.reducer;

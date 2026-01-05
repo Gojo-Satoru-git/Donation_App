@@ -61,13 +61,9 @@ const Home = () => {
           <Image source={require('../../assets/Images/pic.png')}></Image>
         </View>
         <SearchBar></SearchBar>
-        <View style={{ marginVertical: verticalScaling(20) }}>
+        <View style={style.highlightedImageContainer}>
           <Image
-            style={{
-              width: '100%',
-              height: verticalScaling(160),
-              borderRadius: horizontalScaling(20),
-            }}
+            style={style.highlightedImage}
             source={require('../../assets/Images/Highlightedimage.png')}
             resizeMethod="contain"
           ></Image>
@@ -105,23 +101,16 @@ const Home = () => {
           )}
         />
         {donationItems.length > 0 && (
-          <View
-            style={{
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              marginTop: verticalScaling(20),
-            }}
-          >
+          <View style={style.DonationItemsContainer}>
             {donationItems.map(e => (
               <SingleDonation
+                id={e.donationItemId}
                 key={e.donationItemId}
                 title={e.name}
                 uri={e.image}
                 amount={e.price}
                 badgeTitle={
-                  categories.filter(val => val.id === activeTab.id)[0]
-                    .category
+                  categories.filter(val => val.id === activeTab.id)[0].category
                 }
               ></SingleDonation>
             ))}

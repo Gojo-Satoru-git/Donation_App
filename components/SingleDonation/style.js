@@ -1,6 +1,10 @@
 import { StyleSheet } from 'react-native';
 import { verticalScaling, horizontalScaling } from '../../styles/scaling';
 const styles = StyleSheet.create({
+  DonationCardcontainer: {
+    width: horizontalScaling(155),
+    marginTop: verticalScaling(10),
+  },
   cardContainer: {
     position: 'absolute',
     zIndex: 1,

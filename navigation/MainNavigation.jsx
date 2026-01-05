@@ -7,7 +7,7 @@ import { Routes } from './Routes';
 import LoginScreen from '../screens/Login/Login';
 import RegisterScreen from '../screens/Register/Register';
 import HomeScreen from '../screens/Home/Home';
-import DonationDetails from '../screens/DonationDetail/DonationDetainScreen';
+import DonationDetails from '../screens/DonationDetail/DonationDetailScreen';
 
 const Stack = createStackNavigator();
 

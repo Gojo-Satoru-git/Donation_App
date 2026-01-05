@@ -1,7 +1,7 @@
 import { View, Text } from 'react-native';
 import styles from './style';
 
-const Title = ({ title, header, color }) => {
+const Title = ({ title, header, color , numberOfLines }) => {
   const stylesToappy = header => {
     switch (header) {
       case '1':
@@ -15,7 +15,7 @@ const Title = ({ title, header, color }) => {
     }
   };
   return (
-    <Text style={[stylesToappy(header), color && { color:  color  }]}>
+    <Text style={[stylesToappy(header), color && { color:  color  }]} numberOfLines={numberOfLines || null}>
       {title}
     </Text>
   );
